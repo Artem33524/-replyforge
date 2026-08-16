@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReplyForge AI</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+background:#080d18;
+color:#fff;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+padding:25px 18px;
+}
+
+.hero{
+text-align:center;
+padding:55px 10px 35px;
+}
+
+.logo{
+font-size:14px;
+color:#8ea2ff;
+font-weight:700;
+letter-spacing:1px;
+}
+
+h1{
+font-size:48px;
+margin:15px 0;
+}
+
+.subtitle{
+font-size:19px;
+color:#aeb8d0;
+}
+
+.card{
+background:#111a2c;
+border:1px solid #273652;
+border-radius:20px;
+padding:22px;
+margin-top:25px;
+}
+
+label{
+display:block;
+color:#aeb8d0;
+margin:14px 0 7px;
+font-size:14px;
+}
+
+textarea,select{
+width:100%;
+background:#0a1221;
+color:#fff;
+border:1px solid #30405f;
+border-radius:12px;
+padding:14px;
+font-size:16px;
+}
+
+textarea{
+height:150px;
+resize:vertical;
+}
+
+.row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:15px;
+}
+
+button{
+width:100%;
+margin-top:18px;
+padding:15px;
+border:0;
+border-radius:12px;
+background:#fff;
+color:#080d18;
+font-size:16px;
+font-weight:700;
+}
+
+.result{
+margin-top:18px;
+background:#0a1221;
+border:1px solid #30405f;
+border-radius:12px;
+padding:16px;
+min-height:120px;
+white-space:pre-wrap;
+}
+
+.prices{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+
+.price{
+border:1px solid #30405f;
+border-radius:15px;
+padding:20px;
+}
+
+.price h3{
+margin-top:0;
+}
+
+.price strong{
+font-size:27px;
+}
+
+.muted{
+color:#8e9bb7;
+}
+
+@media(max-width:650px){
+h1{font-size:38px}
+.row,.prices{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<section class="hero">
+
+<div class="logo">REPLYFORGE AI</div>
+
+<h1>Ответы, которые продают.</h1>
+
+<p class="subtitle">
+Вставь сообщение клиента и получи готовый ответ за несколько секунд.
+</p>
+
+</section>
+
+
+<section class="card">
+
+<label>Сообщение клиента</label>
+
+<textarea id="message"
+placeholder="Например: «Сколько стоит? У конкурента дешевле»"></textarea>
+
+
+<div class="row">
+
+<div>
+
+<label>Цель</label>
+
+<select id="goal">
+
+<option value="sale">Продать</option>
+<option value="objection">Отработать возражение</option>
+<option value="close">Закрыть сделку</option>
+<option value="soft">Ответить без давления</option>
+
+</select>
+
+</div>
+
+
+<div>
+
+<label>Стиль</label>
+
+<select id="style">
+
+<option>Уверенный</option>
+<option>Дружелюбный</option>
+<option>Короткий</option>
+<option>Премиальный</option>
+
+</select>
+
+</div>
+
+</div>
+
+
+<button onclick="generate()">
+Сгенерировать ответ
+</button>
+
+
+<label>Готовый ответ</label>
+
+<div id="result" class="result">
+Здесь появится ответ клиента.
+</div>
+
+</section>
+
+
+<section class="card">
+
+<h2>Тарифы</h2>
+
+<div class="prices">
+
+<div class="price">
+
+<h3>Free</h3>
+
+<strong>0 ₽</strong>
+
+<p class="muted">
+5 генераций
+</p>
+
+</div>
+
+
+<div class="price">
+
+<h3>Pro</h3>
+
+<strong>490 ₽</strong>
+
+<p class="muted">
+300 генераций / месяц
+</p>
+
+</div>
+
+
+<div class="price">
+
+<h3>Business</h3>
+
+<strong>1 490 ₽</strong>
+
+<p class="muted">
+2 000 генераций / месяц
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<script>
+
+function generate(){
+
+const message =
+document.getElementById("message").value.trim();
+
+const goal =
+document.getElementById("goal").value;
+
+const style =
+document.getElementById("style").value;
+
+const result =
+document.getElementById("result");
+
+
+if(!message){
+
+result.textContent =
+"Напиши сообщение клиента.";
+
+return;
+
+}
+
+
+let answer="";
+
+
+if(goal==="sale"){
+
+answer =
+"Понимаю вас. Давайте подберём вариант именно под вашу задачу. Я могу предложить оптимальный вариант по цене и условиям — расскажите, что для вас самое важное.";
+
+}
+
+
+if(goal==="objection"){
+
+answer =
+"Понимаю, цена действительно важна. Давайте сравним не только стоимость, но и то, что входит в предложение. Возможно, получится подобрать вариант выгоднее именно для вас.";
+
+}
+
+
+if(goal==="close"){
+
+answer =
+"Отлично. Тогда предлагаю перейти к оформлению. Могу сразу подготовить всё необходимое и согласовать удобное время.";
+
+}
+
+
+if(goal==="soft"){
+
+answer =
+"Конечно, понимаю. Если хотите, я могу подобрать несколько вариантов и вы спокойно выберете тот, который вам больше подходит.";
+
+}
+
+
+if(style==="Короткий"){
+
+answer =
+answer.split(".")[0]+".";
+
+}
+
+
+if(style==="Премиальный"){
+
+answer =
+"Спасибо за ваш вопрос. "+answer+
+" Буду рад подобрать решение, которое максимально соответствует вашим требованиям.";
+
+}
+
+
+if(style==="Дружелюбный"){
+
+answer =
+"Конечно 😊 "+answer;
+
+}
+
+
+result.textContent=answer;
+
+}
+
+</script>
+
+</body>
+</html>
